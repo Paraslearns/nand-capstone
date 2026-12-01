@@ -1,0 +1,57 @@
+
+
+(LOOP)
+    @KBD
+    D=M
+    @DRAW
+    D;JNE
+    @ERASE
+    0;JMP
+
+(DRAW)
+    @17664
+    D=A
+    @rowAddress
+    M=D
+    @20
+    D=A
+    @rowsLeft
+    M=D
+(DRAW_ROWS)
+    @rowAddress
+    A=M
+    M=-1
+    @32
+    D=A
+    @rowAddress
+    M=D+M
+    @rowsLeft
+    MD=M-1
+    @DRAW_ROWS
+    D;JGT
+    @LOOP
+    0;JMP
+
+(ERASE)
+    @17664
+    D=A
+    @rowAddress
+    M=D
+    @20
+    D=A
+    @rowsLeft
+    M=D
+(ERASE_ROWS)
+    @rowAddress
+    A=M
+    M=0
+    @32
+    D=A
+    @rowAddress
+    M=D+M
+    @rowsLeft
+    MD=M-1
+    @ERASE_ROWS
+    D;JGT
+    @LOOP
+    0;JMP
